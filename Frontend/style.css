@@ -1,0 +1,114 @@
+body {
+  background:rgb(0, 0, 0);
+  color:black;
+  font-family:Arial;
+}
+
+/* HEADER */
+header {
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+  background:black;
+  color:white;
+}
+
+/* GRID */
+.mangas {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  padding:15px;
+}
+
+/* CARTAS */
+.card {
+  background:rgb(255, 255, 255);
+  border:2px solid black;
+  border-radius:10px;
+  text-align:center;
+  padding:10px;
+  position:relative;
+  transition:0.2s;
+}
+
+.card:hover {
+  transform:scale(1.03);
+  border-color:red;
+}
+
+/* IMAGEN */
+.card img {
+  width:100%;
+  height:150px; /*  más pequeña */
+  object-fit:contain; /*  muestra toda la portada */
+  background:rgb(255, 255, 255); /* opcional para que no se vea feo */
+  padding:5px;
+  border-radius:8px;
+}
+/*  LIKE */
+.like {
+  position:absolute;
+  top:8px;
+  right:10px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* BOTONES */
+button {
+  background:rgb(243, 213, 45);
+  border:none;
+  padding:8px;
+  margin-top:5px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover {
+  background:red;
+  color:white;
+}
+
+/* CARRITO */
+.cart {
+  position:fixed;
+  right:0;
+  top:0;
+  width:260px;
+  height:100%;
+  background:white;
+  border-left:4px solid black;
+  padding:10px;
+  display:none;
+  overflow:auto;
+}
+
+/* MODAL PAGO */
+.modal {
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.8);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content {
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  width:90%;
+  max-width:400px;
+  border:3px solid black;
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+  .mangas {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
