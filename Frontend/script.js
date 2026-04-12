@@ -20,7 +20,7 @@ let carrito = [];
 
 const cont = document.getElementById("mangas");
 
-// render con LIKE
+// render mangas
 function renderMangas(){
   cont.innerHTML = "";
 
@@ -44,27 +44,27 @@ function renderMangas(){
 
 renderMangas();
 
-//  like
+//  laiki
 window.toggleLike = (id) => {
   const manga = mangas.find(m => m.id === id);
   manga.liked = !manga.liked;
   renderMangas();
 };
 
-//  agregar
+// ➕ agregar
 window.agregar = (id) => {
   const manga = mangas.find(m => m.id === id);
   carrito.push(manga);
   actualizarCarrito();
 };
 
-//  eliminar
+// eliminar
 window.eliminar = (index) => {
   carrito.splice(index,1);
   actualizarCarrito();
 };
 
-//  actualizar carrito
+// actualizar carrito
 function actualizarCarrito(){
   const items = document.getElementById("cart-items");
   const totalEl = document.getElementById("total");
@@ -101,27 +101,41 @@ window.pagar = async () => {
     return;
   }
 
-  const total = carrito.reduce((sum,m)=>sum+m.precio,0);
-
+  // abre modal primero
   document.getElementById("modal").style.display="flex";
 
-  const res = await fetch(`${BACKEND_URL}/create-payment-intent`, {
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body: JSON.stringify({ amount: total })
-  });
+  try {
+    const total = carrito.reduce((sum,m)=>sum+m.precio,0);
 
-  const data = await res.json();
+    // limpiar antes de montar
+    document.getElementById("payment-element").innerHTML = "";
 
-  elements = stripe.elements({
-    clientSecret: data.clientSecret
-  });
+    const res = await fetch(`${BACKEND_URL}/create-payment-intent`, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ amount: total })
+    });
 
-  const paymentElement = elements.create("payment");
-  paymentElement.mount("#payment-element");
+    const data = await res.json();
+
+    if(!data.clientSecret){
+      throw new Error("No llegó clientSecret");
+    }
+
+    elements = stripe.elements({
+      clientSecret: data.clientSecret
+    });
+
+    const paymentElement = elements.create("payment");
+    paymentElement.mount("#payment-element");
+
+  } catch (error) {
+    console.error("ERROR:", error);
+    alert("Error al conectar con el servidor");
+  }
 };
 
-// cerrar modal
+//  cerrar modal
 window.cerrarPago = () => {
   document.getElementById("modal").style.display="none";
 };
@@ -140,17 +154,18 @@ document.getElementById("payment-form").addEventListener("submit", async (e)=>{
     return;
   }
 
-  if(paymentIntent.status==="succeeded"){
-    alert(" Compra exitosa");
+  if(paymentIntent && paymentIntent.status==="succeeded"){
+    alert("Compra exitosa");
 
     carrito = [];
     actualizarCarrito();
     cerrarPago();
   }
+});
 
-  if ("serviceWorker" in navigator) {
+// la PWA (FUERA DE TODO)
+if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/service-worker.js")
     .then(() => console.log("PWA lista"))
     .catch(err => console.log("Error SW:", err));
 }
-});

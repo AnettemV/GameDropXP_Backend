@@ -36,6 +36,10 @@ app.post("/create-payment-intent", async (req, res) => {
   }
 });
 
+app.get("/", (req, res) => {
+  res.send("Servidor en vivo 🚀");
+});
+
 const PORT = process.env.PORT || 4242;
 
 app.listen(PORT, () => {
