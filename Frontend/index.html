@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MangaStore</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+
+</head>
+<body>
+
+<header>
+  <h1>MangaStore</h1>
+  <button onclick="toggleCart()">🛒 (<span id="cart-count">0</span>)</button>
+</header>
+
+<section class="mangas" id="mangas"></section>
+
+<!-- CARRITO -->
+<div id="cart" class="cart">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Carrito</h2>
+    <button onclick="toggleCart()">❌</button>
+  </div>
+
+  <div id="cart-items"></div>
+
+  <h3>Total: $<span id="total">0</span></h3>
+
+  <button onclick="pagar()">💳 Pagar</button>
+</div>
+
+<!-- 💳 MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    
+    <form id="payment-form">
+      <div id="payment-element"></div>
+
+      <button type="submit">Pagar</button>
+
+      <div id="error-message" style="color:red; margin-top:10px;"></div>
+    </form>
+
+    <button onclick="cerrarPago()">Cerrar</button>
+
+  </div>
+</div>
+
+<!-- Stripe -->
+<script src="https://js.stripe.com/v3/"></script>
+
+<!-- 🔗 Backend -->
+<script>
+const BACKEND_URL = "https://tu-backend.onrender.com"; 
+</script>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+<!-- ⚙️ SERVICE WORKER -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+      .then(() => console.log("PWA lista "))
+      .catch(err => console.log("Error SW:", err));
+  });
+}
+</script>
+
+</body>
+</html>
